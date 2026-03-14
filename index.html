@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chido Nhamo — Voice &amp; Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --off-white: #FAFAF7;
+    --warm-white: #F8F4EE;
+    --stone: #C9BBA8;
+    --taupe: #9E8E7E;
+    --charcoal: #2C2825;
+    --ink: #1A1614;
+    --rust: #C4622D;
+    --rust-light: #D4784A;
+    --sage: #6B8068;
+    --slate: #4A5568;
+    --muted: #7A7268;
+    --divider: rgba(44,40,37,0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-italic: 'Playfair Display', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--off-white);
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(196,98,45,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+  .cursor.hover { width: 18px; height: 18px; background: var(--rust-light); }
+  .cursor-ring.hover { width: 52px; height: 52px; border-color: var(--rust); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 64px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250,250,247,0.95);
+    backdrop-filter: blur(20px);
+    padding: 18px 64px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); }
+  .nav-links { display: flex; gap: 48px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rust);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    background: var(--rust);
+    border: none;
+    padding: 13px 28px;
+    cursor: none;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--charcoal); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; background: none; border: none; padding: 8px; -webkit-tap-highlight-color: transparent; width: 44px; height: 44px; position: relative; z-index: 1100; }
+  .hamburger span { width: 26px; height: 1.5px; background: var(--charcoal); display: block; position: absolute; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease, top 0.4s cubic-bezier(0.23,1,0.32,1); }
+  .hamburger span:nth-child(1) { top: 14px; }
+  .hamburger span:nth-child(2) { top: 21px; }
+  .hamburger span:nth-child(3) { top: 28px; }
+  .hamburger.open span { background: var(--cream); }
+  .hamburger.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 160px 80px 100px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--rust);
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 6vw, 5.8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--rust);
+    font-weight: 300;
+  }
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 56px;
+    margin-top: 8px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 32px; }
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    background: var(--rust);
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid var(--rust);
+  }
+  .btn-primary:hover { background: var(--charcoal); border-color: var(--charcoal); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--charcoal);
+    padding-bottom: 2px;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { color: var(--rust); border-color: var(--rust); gap: 20px; }
+  .hero-stats {
+    display: flex; gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--divider);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--rust); font-size: 1.6rem; }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-top: 6px;
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.8s ease;
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(196,98,45,0.08) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .hero-badge {
+    position: absolute; bottom: 48px; left: -24px;
+    background: var(--rust);
+    color: var(--off-white);
+    padding: 22px 32px;
+    z-index: 2;
+    min-width: 220px;
+  }
+  .hero-badge-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  .hero-badge-text {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--taupe); z-index: 5;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--taupe), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* SECTION SHARED */
+  section { position: relative; }
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-label::before { content: ''; width: 32px; height: 1px; background: var(--rust); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--rust); }
+
+  /* ABOUT */
+  #about {
+    background: var(--warm-white);
+    padding: 140px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .about-img-frame {
+    position: absolute;
+    top: -20px; left: -20px;
+    right: 20px; bottom: 20px;
+    border: 1px solid var(--stone);
+    z-index: -1;
+  }
+  .about-quote-box {
+    position: absolute;
+    bottom: -32px; right: -32px;
+    background: var(--rust);
+    color: var(--off-white);
+    padding: 28px 32px;
+    max-width: 260px;
+  }
+  .about-quote-icon { font-size: 1.8rem; opacity: 0.4; margin-bottom: 10px; font-family: Georgia; }
+  .about-quote-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .about-content {}
+  .about-body {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--slate);
+    margin: 28px 0 40px;
+  }
+  .about-body p + p { margin-top: 18px; }
+  .about-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--charcoal);
+    padding: 14px 18px;
+    border: 1px solid var(--divider);
+    background: var(--off-white);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-item:hover { border-color: var(--rust); transform: translateX(4px); }
+  .skill-icon { color: var(--rust); font-size: 0.9rem; width: 18px; text-align: center; }
+
+  /* SERVICES */
+  #services {
+    background: var(--ink);
+    padding: 140px 80px;
+  }
+  #services .section-label { color: var(--stone); }
+  #services .section-label::before { background: var(--stone); }
+  #services .section-title { color: var(--cream); }
+  #services .section-title em { color: var(--rust-light); }
+  .services-intro {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--stone);
+    max-width: 520px;
+    margin-top: 24px;
+  }
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    padding: 48px 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--rust);
+    transition: width 0.4s ease;
+  }
+  .service-card:hover { background: rgba(196,98,45,0.08); }
+  .service-card:hover::before { width: 100%; }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .service-icon-wrap {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(196,98,45,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon-wrap { background: var(--rust); border-color: var(--rust); }
+  .service-icon-wrap i { color: var(--rust); font-size: 1.1rem; transition: color 0.3s; }
+  .service-card:hover .service-icon-wrap i { color: var(--off-white); }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--stone);
+  }
+
+  /* REEL / MEDIA */
+  #reel {
+    padding: 140px 80px;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .reel-content {}
+  .reel-body {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--slate);
+    margin: 24px 0 40px;
+  }
+  .reel-visual {
+    position: relative;
+  }
+  .reel-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    display: block;
+  }
+  .reel-play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 76px; height: 76px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    border: none;
+    transition: all 0.3s;
+  }
+  .reel-play-btn:hover { transform: translate(-50%, -50%) scale(1.1); background: var(--charcoal); }
+  .reel-play-btn i { color: white; font-size: 1.3rem; margin-left: 4px; }
+  .reel-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,22,20,0.9) 0%, transparent 100%);
+    padding: 32px 28px 24px;
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .audio-demos {
+    display: flex; flex-direction: column; gap: 2px;
+    margin-top: 40px;
+  }
+  .audio-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 22px;
+    background: var(--off-white);
+    border: 1px solid var(--divider);
+    transition: all 0.3s;
+  }
+  .audio-item:hover { border-color: var(--rust); background: var(--warm-white); }
+  .audio-item-left { display: flex; align-items: center; gap: 16px; }
+  .play-circle {
+    width: 38px; height: 38px;
+    border: 1px solid var(--rust);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none; background: none; transition: all 0.3s;
+  }
+  .play-circle:hover { background: var(--rust); }
+  .play-circle:hover i { color: white; }
+  .play-circle i { color: var(--rust); font-size: 0.7rem; margin-left: 2px; transition: color 0.3s; }
+  .audio-name { font-size: 0.88rem; font-weight: 400; color: var(--charcoal); }
+  .audio-type { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--taupe); margin-top: 2px; }
+  .audio-duration { font-family: var(--font-display); font-size: 1rem; color: var(--taupe); }
+
+  /* WORKSHOP */
+  #workshop {
+    background: var(--off-white);
+    padding: 140px 80px;
+  }
+  .workshop-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 70px;
+  }
+  .workshop-card {
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .workshop-card:hover { transform: translateY(-8px); box-shadow: 0 32px 64px rgba(44,40,37,0.12); }
+  .workshop-card-top {
+    background: var(--charcoal);
+    padding: 44px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .workshop-card-top::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(196,98,45,0.15);
+  }
+  .workshop-badge {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+  }
+  .workshop-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .workshop-price {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--rust-light);
+  }
+  .workshop-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 12px; display: inline-block; }
+  .workshop-card-body { padding: 40px; }
+  .workshop-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--slate);
+    margin-bottom: 28px;
+  }
+  .workshop-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .workshop-features li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  .workshop-features li i { color: var(--rust); font-size: 0.7rem; }
+  .workshop-cta {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: var(--rust);
+    color: white;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-top: 32px;
+    border: none; cursor: none;
+    transition: all 0.3s;
+  }
+  .workshop-cta:hover { background: var(--charcoal); }
+  .workshop-info {
+    padding-top: 20px;
+  }
+  .workshop-info-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .workshop-info-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--slate);
+    margin-bottom: 40px;
+  }
+  .info-points { display: flex; flex-direction: column; gap: 24px; }
+  .info-point { display: flex; gap: 20px; }
+  .info-point-icon {
+    width: 44px; height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--rust);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rust); font-size: 0.9rem;
+  }
+  .info-point-title { font-weight: 500; font-size: 0.88rem; color: var(--charcoal); margin-bottom: 4px; }
+  .info-point-text { font-size: 0.84rem; font-weight: 300; color: var(--slate); line-height: 1.6; }
+
+  /* CREDENTIALS / TIMELINE */
+  #credentials {
+    background: var(--charcoal);
+    padding: 140px 80px;
+  }
+  #credentials .section-label { color: var(--stone); }
+  #credentials .section-label::before { background: var(--stone); }
+  #credentials .section-title { color: var(--cream); }
+  #credentials .section-title em { color: var(--rust-light); }
+  .credentials-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 70px;
+  }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; top: 0; left: 22px; bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .timeline-item {
+    display: flex; gap: 28px;
+    margin-bottom: 44px;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+    background: rgba(196,98,45,0.15);
+    border: 1px solid rgba(196,98,45,0.5);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rust-light); font-size: 0.85rem;
+    position: relative; z-index: 1;
+  }
+  .timeline-year {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust-light);
+    margin-bottom: 6px;
+  }
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .timeline-org { font-size: 0.82rem; font-weight: 300; color: var(--stone); }
+  .awards-grid { display: flex; flex-direction: column; gap: 18px; }
+  .award-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 22px 26px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.3s;
+  }
+  .award-item:hover { border-color: rgba(196,98,45,0.5); background: rgba(196,98,45,0.05); }
+  .award-icon { color: var(--rust-light); font-size: 1.1rem; width: 24px; text-align: center; }
+  .award-text { font-size: 0.9rem; font-weight: 300; color: var(--stone); line-height: 1.5; }
+  .award-text strong { font-weight: 500; color: var(--cream); display: block; margin-bottom: 2px; }
+
+  /* REVIEWS */
+  #reviews {
+    background: var(--warm-white);
+    padding: 140px 80px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 70px;
+  }
+  .review-card {
+    background: var(--off-white);
+    border: 1px solid var(--divider);
+    padding: 40px 36px;
+    position: relative;
+    transition: all 0.4s;
+  }
+  .review-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(44,40,37,0.08); border-color: var(--stone); }
+  .review-card.featured {
+    background: var(--rust);
+    border-color: var(--rust);
+    grid-row: span 1;
+  }
+  .review-stars { color: var(--rust); font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .review-card.featured .review-stars { color: rgba(255,255,255,0.7); }
+  .review-quote-mark {
+    font-family: Georgia;
+    font-size: 4rem;
+    line-height: 0.5;
+    color: rgba(196,98,45,0.15);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .review-card.featured .review-quote-mark { color: rgba(255,255,255,0.2); }
+  .review-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+  .review-card.featured .review-text { color: rgba(255,255,255,0.95); }
+  .review-author { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 42px; height: 42px;
+    background: var(--stone);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--off-white);
+  }
+  .review-card.featured .review-avatar { background: rgba(255,255,255,0.2); }
+  .review-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+  .review-card.featured .review-name { color: white; }
+  .review-role { font-size: 0.72rem; font-weight: 300; color: var(--taupe); letter-spacing: 0.06em; }
+  .review-card.featured .review-role { color: rgba(255,255,255,0.65); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    padding: 140px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  #contact .section-label { color: var(--stone); }
+  #contact .section-label::before { background: var(--stone); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-title em { color: var(--rust-light); }
+  .contact-body {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--stone);
+    margin: 24px 0 40px;
+  }
+  .contact-info-list { display: flex; flex-direction: column; gap: 20px; }
+  .contact-info-item { display: flex; align-items: center; gap: 18px; }
+  .contact-info-icon {
+    width: 46px; height: 46px;
+    border: 1px solid rgba(196,98,45,0.5);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rust-light); font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); margin-bottom: 3px; }
+  .contact-info-value { font-size: 0.92rem; font-weight: 300; color: var(--stone); }
+  .social-row {
+    display: flex; gap: 14px;
+    margin-top: 40px;
+  }
+  .social-btn {
+    width: 46px; height: 46px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone); font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-btn:hover { background: var(--rust); border-color: var(--rust); color: white; }
+  .contact-form-wrap {}
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 10px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 300;
+    padding: 16px 18px;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    cursor: none;
+  }
+  .form-group select { appearance: none; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--taupe); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--rust); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    display: inline-block;
+    padding: 18px 44px;
+    background: var(--rust);
+    color: white;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    margin-top: 8px;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--rust-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+  .footer-logo span { color: var(--rust-light); }
+  .footer-copy {
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--taupe);
+    letter-spacing: 0.08em;
+  }
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--stone);
+  }
+
+  /* FADE IN ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--ink);
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    pointer-events: none;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; transform: translateY(0); pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .mobile-menu.open a { opacity: 1; transform: translateY(0); }
+  .mobile-menu.open a:nth-child(1) { transition-delay: 0.08s; }
+  .mobile-menu.open a:nth-child(2) { transition-delay: 0.14s; }
+  .mobile-menu.open a:nth-child(3) { transition-delay: 0.20s; }
+  .mobile-menu.open a:nth-child(4) { transition-delay: 0.26s; }
+  .mobile-menu.open a:nth-child(5) { transition-delay: 0.32s; }
+  .mobile-menu.open a:nth-child(6) { transition-delay: 0.38s; }
+  .mobile-menu.open a:nth-child(7) { transition-delay: 0.44s; }
+  .mobile-menu a:hover { color: var(--rust-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 140px 48px 60px; }
+    .hero-right { min-height: 400px; }
+    .hero-badge { left: 0; }
+    #about { grid-template-columns: 1fr; padding: 100px 48px; gap: 60px; }
+    .about-img-wrap { max-width: 480px; margin: 0 auto; }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    #reel { grid-template-columns: 1fr; padding: 100px 48px; }
+    .workshop-inner { grid-template-columns: 1fr; }
+    .credentials-layout { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    #contact { grid-template-columns: 1fr; padding: 100px 48px; }
+    #services { padding: 100px 48px; }
+    #workshop { padding: 100px 48px; }
+    #credentials { padding: 100px 48px; }
+    #reviews { padding: 100px 48px; }
+    footer { padding: 40px 48px; flex-wrap: wrap; gap: 16px; text-align: center; flex-direction: column; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 22px 28px; }
+    nav.scrolled { padding: 16px 28px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-left { padding: 120px 28px 60px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    #about { padding: 80px 28px; }
+    #services { padding: 80px 28px; }
+    .services-grid { grid-template-columns: 1fr; }
+    #reel { padding: 80px 28px; }
+    #workshop { padding: 80px 28px; }
+    #credentials { padding: 80px 28px; }
+    #reviews { padding: 80px 28px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    #contact { padding: 80px 28px; }
+    footer { padding: 36px 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-skills { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#reel" onclick="closeMobile()">Demo Reel</a>
+  <a href="#workshop" onclick="closeMobile()">Workshop</a>
+  <a href="#credentials" onclick="closeMobile()">Experience</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">Chido <span>Nhamo</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reel">Demo Reel</a></li>
+    <li><a href="#workshop">Workshop</a></li>
+    <li><a href="#credentials">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book a Session</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Zimbabwe's Premier Voice</div>
+    <h1 class="hero-headline">
+      Your Brand's<br>
+      <em>Sonic</em><br>
+      Signature.
+    </h1>
+    <p class="hero-subtitle">
+      Communication Specialist, Award-Winning Voiceover Artist, and Audio Producer with over a decade of credits across Radio, Television, Film, and Digital Media.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Session</a>
+      <a href="#reel" class="btn-ghost">
+        <i class="fa-solid fa-play" style="font-size:0.65rem"></i>
+        Hear My Voice
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>+</span></div>
+        <div class="stat-label">Radio &amp; TV Credits</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Media Disciplines</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      class="hero-img"
+      src="Studioo.jpg"
+      alt="Professional microphone in studio"
+    />
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-label">ZW Voiceover Artist</div>
+      <div class="hero-badge-text">Chido Nhamo</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap fade-up">
+    <img
+      class="about-img"
+      src="presenter.jpg"
+      alt="Chido Nhamo — Communication Specialist"
+    />
+    <div class="about-img-frame"></div>
+    <div class="about-quote-box">
+      <div class="about-quote-icon">"</div>
+      <div class="about-quote-text">Every brand deserves a voice that resonates deeply.</div>
+    </div>
+  </div>
+  <div class="about-content fade-up">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">The Voice Behind<br>the <em>Brand.</em></h2>
+    <div class="about-body">
+      <p>I'm Chido Nhamo — a Communication Specialist, Award-Winning Voiceover Artist, and Audio Producer based in Zimbabwe. Over more than a decade, I've built a reputation as one of the most versatile voices in the region, lending my craft to Radio, Television, Film, and Digital Media productions.</p>
+      <p>Through Jon Booth Branding, I deliver end-to-end audio solutions — from crisp commercial reads to cinematic documentary narration. My voice is not just heard; it's felt. Whether it's a 30-second radio spot or a full-length documentary, I bring authenticity, precision, and emotional depth to every project.</p>
+      <p>I also run workshops to mentor the next generation of voiceover artists, believing that the art of communication is Zimbabwe's most underleveraged professional skill.</p>
+    </div>
+    <div class="about-skills">
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-microphone-lines"></i></span>Commercial Voiceover</div>
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-film"></i></span>Documentary Narration</div>
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-radio"></i></span>Radio Imaging</div>
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-headphones"></i></span>Audio Production</div>
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-tv"></i></span>Television &amp; Film</div>
+      <div class="skill-item"><span class="skill-icon"><i class="fa-solid fa-chalkboard-user"></i></span>Voiceover Coaching</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="fade-up">
+      <div class="section-label">What I Offer</div>
+      <h2 class="section-title">Crafted Audio<br><em>Experiences.</em></h2>
+    </div>
+    <p class="services-intro fade-up">
+      From a single radio commercial to a complete audio identity, every service is delivered with precision, professionalism, and a deep understanding of how sound shapes perception.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-icon-wrap"><i class="fa-solid fa-microphone"></i></div>
+      <div class="service-name">Commercial Voiceover</div>
+      <div class="service-desc">Radio spots, TV commercials, digital ads, and corporate videos — delivered with the energy and clarity your brand demands.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-icon-wrap"><i class="fa-solid fa-film"></i></div>
+      <div class="service-name">Documentary Narration</div>
+      <div class="service-desc">Authoritative, emotive narration for documentary films, explainer videos, and branded storytelling content.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-icon-wrap"><i class="fa-solid fa-tower-broadcast"></i></div>
+      <div class="service-name">Radio Imaging</div>
+      <div class="service-desc">Station IDs, jingles, promos, and sweepers — the sonic branding that makes radio stations unforgettable.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <div class="service-icon-wrap"><i class="fa-solid fa-sliders"></i></div>
+      <div class="service-name">Audio Production</div>
+      <div class="service-desc">Full audio post-production services including editing, mixing, mastering, and sound design for any medium.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO REEL -->
+<section id="reel">
+  <div class="reel-content fade-up">
+    <div class="section-label">Demo Reel</div>
+    <h2 class="section-title">Hear the<br><em>Difference.</em></h2>
+    <p class="reel-body">
+      Across radio, television, film, and digital media — each project in my portfolio represents a unique audio challenge, met with professional precision and creative depth.
+    </p>
+    <div class="audio-demos">
+      <div class="audio-item">
+        <div class="audio-item-left">
+          <button class="play-circle"><i class="fa-solid fa-play"></i></button>
+          <div>
+            <div class="audio-name">Corporate Brand Promo</div>
+            <div class="audio-type">Commercial · English</div>
+          </div>
+        </div>
+        <div class="audio-duration">0:32</div>
+      </div>
+      <div class="audio-item">
+        <div class="audio-item-left">
+          <button class="play-circle"><i class="fa-solid fa-play"></i></button>
+          <div>
+            <div class="audio-name">Radio Station Imaging</div>
+            <div class="audio-type">Radio Imaging</div>
+          </div>
+        </div>
+        <div class="audio-duration">0:18</div>
+      </div>
+      <div class="audio-item">
+        <div class="audio-item-left">
+          <button class="play-circle"><i class="fa-solid fa-play"></i></button>
+          <div>
+            <div class="audio-name">Documentary Narration</div>
+            <div class="audio-type">Film · Deep Voice</div>
+          </div>
+        </div>
+        <div class="audio-duration">1:04</div>
+      </div>
+      <div class="audio-item">
+        <div class="audio-item-left">
+          <button class="play-circle"><i class="fa-solid fa-play"></i></button>
+          <div>
+            <div class="audio-name">Television Commercial</div>
+            <div class="audio-type">TV · Conversational</div>
+          </div>
+        </div>
+        <div class="audio-duration">0:45</div>
+      </div>
+    </div>
+  </div>
+  <div class="reel-visual fade-up">
+    <img
+      class="reel-img"
+      src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&q=80&auto=format&fit=crop"
+      alt="Professional audio studio setup"
+    />
+    <button class="reel-play-btn">
+      <i class="fa-solid fa-play"></i>
+    </button>
+    <div class="reel-label">Watch Full Demo Reel</div>
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section id="workshop">
+  <div class="fade-up">
+    <div class="section-label">Workshop</div>
+    <h2 class="section-title">Master Your <em>Voice.</em></h2>
+  </div>
+  <div class="workshop-inner">
+    <div class="workshop-card fade-up">
+      <div class="workshop-card-top">
+        <div class="workshop-badge">Now Enrolling</div>
+        <div class="workshop-title">Voiceover for Beginners</div>
+        <div class="workshop-price"><sup>$</sup>20</div>
+      </div>
+      <div class="workshop-card-body">
+        <p class="workshop-desc">
+          A small, hands-on session with only 10 participants — giving every attendee personalised attention. Available as both physical and virtual sessions.
+        </p>
+        <ul class="workshop-features">
+          <li><i class="fa-solid fa-circle-check"></i> Reading &amp; Interpreting Copy</li>
+          <li><i class="fa-solid fa-circle-check"></i> Voiceover for Beginners Module</li>
+          <li><i class="fa-solid fa-circle-check"></i> Performance &amp; Delivery Techniques</li>
+          <li><i class="fa-solid fa-circle-check"></i> One-on-One Feedback Session</li>
+          <li><i class="fa-solid fa-circle-check"></i> Physical &amp; Virtual Options</li>
+          <li><i class="fa-solid fa-circle-check"></i> Maximum 10 Participants</li>
+        </ul>
+        <a href="#contact" class="workshop-cta">Register Your Spot</a>
+      </div>
+    </div>
+    <div class="workshop-info fade-up">
+      <div class="workshop-info-title">
+        Why this Workshop?
+      </div>
+      <p class="workshop-info-body">
+        Voiceover instructor John Nhamo has over a hundred radio commercials, digital and television credits under his belt, including major roles in different documentary and film productions for the past decade. This isn't theory — this is real-world practice from someone who lives in the industry.
+      </p>
+      <div class="info-points">
+        <div class="info-point">
+          <div class="info-point-icon"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div class="info-point-title">Intimate Group Setting</div>
+            <div class="info-point-text">Only 10 spots per session ensures every participant gets direct, personalised coaching rather than generic group instruction.</div>
+          </div>
+        </div>
+        <div class="info-point">
+          <div class="info-point-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="info-point-title">Physical &amp; Virtual</div>
+            <div class="info-point-text">Based in Zimbabwe but reach students globally. Both in-person and remote participants get the same quality of instruction.</div>
+          </div>
+        </div>
+        <div class="info-point">
+          <div class="info-point-icon"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <div class="info-point-title">Industry Expertise</div>
+            <div class="info-point-text">Learn directly from someone with a decade of real credits across radio, television, film, and digital media production.</div>
+          </div>
+        </div>
+        <div class="info-point">
+          <div class="info-point-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="info-point-title">Contact to Register</div>
+            <div class="info-point-text">Call or WhatsApp: <strong style="color:var(--rust)">+263 776 336 122</strong> — message for all upcoming workshop dates and details.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="fade-up">
+    <div class="section-label">Experience &amp; Credentials</div>
+    <h2 class="section-title">A Decade of <em>Excellence.</em></h2>
+  </div>
+  <div class="credentials-layout">
+    <div class="fade-up">
+      <div style="margin-bottom:32px; font-size:0.72rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--taupe);">Career Milestones</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fa-solid fa-microphone"></i></div>
+          <div>
+            <div class="timeline-year">2012 – Present</div>
+            <div class="timeline-role">Voiceover Artist &amp; Audio Producer</div>
+            <div class="timeline-org">Jon Booth Branding — Radio, TV, Film &amp; Digital</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fa-solid fa-radio"></i></div>
+          <div>
+            <div class="timeline-year">Radio</div>
+            <div class="timeline-role">100+ Commercial &amp; Imaging Credits</div>
+            <div class="timeline-org">Multiple national and regional radio stations across Zimbabwe</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fa-solid fa-tv"></i></div>
+          <div>
+            <div class="timeline-year">Television</div>
+            <div class="timeline-role">TV Commercial Narration &amp; Production</div>
+            <div class="timeline-org">National broadcasters and independent productions</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fa-solid fa-film"></i></div>
+          <div>
+            <div class="timeline-year">Film</div>
+            <div class="timeline-role">Documentary Narrator &amp; Voice Actor</div>
+            <div class="timeline-org">Major roles in documentary and film productions</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <div>
+            <div class="timeline-year">2024 – Present</div>
+            <div class="timeline-role">Voiceover Workshop Instructor</div>
+            <div class="timeline-org">Mentoring emerging voiceover artists across Zimbabwe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div style="margin-bottom:32px; font-size:0.72rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--taupe);">Achievements &amp; Recognition</div>
+      <div class="awards-grid">
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="award-text">
+            <strong>Award-Winning Voiceover Artist</strong>
+            Recognised for outstanding contribution to audio production in Zimbabwe
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="award-text">
+            <strong>Zimbabwe's Premier Voice</strong>
+            Widely regarded as one of the most distinctive and versatile voices in the region
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-signal"></i></div>
+          <div class="award-text">
+            <strong>100+ Radio &amp; TV Credits</strong>
+            Extensive commercial portfolio spanning national and regional campaigns
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="award-text">
+            <strong>Multi-Platform Specialist</strong>
+            Recognised expertise across Radio, Television, Film, and Digital Media
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="award-text">
+            <strong>Communication Specialist</strong>
+            Professional-grade academic and practical foundation in communication disciplines
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="award-text">
+            <strong>Trusted by Leading Brands</strong>
+            Consistent choice of major Zimbabwean brands for their sonic identity
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="fade-up">
+    <div class="section-label">Client Testimonials</div>
+    <h2 class="section-title">Voices That <em>Trust</em> Mine.</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Chido's voice transformed our campaign. The moment we heard the playback, we knew we had something special. Professional, warm, and incredibly versatile.</p>
+      <div class="review-author">
+        <div class="review-avatar">TM</div>
+        <div>
+          <div class="review-name">Tatenda Mucharwa</div>
+          <div class="review-role">Marketing Director, Harare</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card featured fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Working with Chido was the best decision we made for our documentary. His narration brought depth and authority to every scene. Our viewers noticed immediately.</p>
+      <div class="review-author">
+        <div class="review-avatar">SN</div>
+        <div>
+          <div class="review-name">Simba Ncube</div>
+          <div class="review-role">Documentary Filmmaker</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">We've used Chido for over three years on all our radio imaging. Fast turnaround, incredibly consistent quality, and always hits the brief perfectly.</p>
+      <div class="review-author">
+        <div class="review-avatar">RZ</div>
+        <div>
+          <div class="review-name">Rutendo Zvobgo</div>
+          <div class="review-role">Radio Station Manager</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">The workshop was a game-changer for me. Chido breaks it down so clearly — I walked away with real skills and real confidence. Worth every cent.</p>
+      <div class="review-author">
+        <div class="review-avatar">FK</div>
+        <div>
+          <div class="review-name">Farai Khumalo</div>
+          <div class="review-role">Workshop Graduate</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Our TV commercial got so many compliments specifically about the voice. Clients kept asking who it was. Chido is simply a class above.</p>
+      <div class="review-author">
+        <div class="review-avatar">AM</div>
+        <div>
+          <div class="review-name">Anesu Mupfuti</div>
+          <div class="review-role">Brand Manager</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">If you need a voice for any production in Zimbabwe, stop looking. Chido is the definitive answer. Reliable, talented, and genuinely passionate about the craft.</p>
+      <div class="review-author">
+        <div class="review-avatar">LN</div>
+        <div>
+          <div class="review-name">Lorraine Ndiweni</div>
+          <div class="review-role">Production Company Director</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Build<br><em>Together.</em></h2>
+    <p class="contact-body">
+      Ready to give your brand a voice it deserves? Whether it's a commercial, documentary, radio imaging, or a custom audio project — reach out and let's create something exceptional.
+    </p>
+    <div class="contact-info-list">
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="contact-info-label">Phone &amp; WhatsApp</div>
+          <div class="contact-info-value">+263 776 336 122</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="fa-brands fa-instagram"></i></div>
+        <div>
+          <div class="contact-info-label">Instagram</div>
+          <div class="contact-info-value">@chido_nhamo</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-value">Harare, Zimbabwe</div>
+        </div>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="https://www.instagram.com/chido_nhamo/" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </div>
+  <div class="contact-form-wrap fade-up">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Your first name" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Your last name" />
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" />
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Service Required</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Commercial Voiceover</option>
+        <option>Documentary Narration</option>
+        <option>Radio Imaging</option>
+        <option>Audio Production</option>
+        <option>Voiceover Workshop</option>
+        <option>Other / Custom Project</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Project Details</label>
+      <textarea placeholder="Tell me about your project — timeline, style, platform..."></textarea>
+    </div>
+    <button class="form-submit">Send Message &nbsp; <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Chido <span>Nhamo</span></div>
+  <div class="footer-tagline">Zimbabwe's Premier Voice &amp; Communication Specialist</div>
+  <div class="footer-copy">&copy; 2026 Chido Nhamo. All rights reserved.</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+  document.querySelectorAll('a, button, .service-card, .review-card, .audio-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU — single hamburger toggles open/close, animates to X
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+  hamburger.addEventListener('click', toggleMenu);
+  hamburger.addEventListener('touchend', (e) => { e.preventDefault(); toggleMenu(); });
+  function toggleMenu() {
+    const isOpen = mobileMenu.classList.contains('open');
+    if (isOpen) { closeMobile(); } else { openMobile(); }
+  }
+  function openMobile() {
+    mobileMenu.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // FADE UP ON SCROLL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // AUDIO PLAY BUTTON (demo interaction)
+  document.querySelectorAll('.play-circle').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const icon = this.querySelector('i');
+      if (icon.classList.contains('fa-play')) {
+        document.querySelectorAll('.play-circle i').forEach(i => {
+          i.classList.remove('fa-pause'); i.classList.add('fa-play');
+          i.closest('.play-circle').style.background = '';
+        });
+        icon.classList.remove('fa-play'); icon.classList.add('fa-pause');
+        this.style.background = 'var(--rust)';
+        icon.style.color = 'white';
+        setTimeout(() => {
+          icon.classList.remove('fa-pause'); icon.classList.add('fa-play');
+          this.style.background = '';
+          icon.style.color = '';
+        }, 4000);
+      } else {
+        icon.classList.remove('fa-pause'); icon.classList.add('fa-play');
+        this.style.background = '';
+        icon.style.color = '';
+      }
+    });
+  });
+
+  // HERO IMAGE PARALLAX
+  window.addEventListener('scroll', () => {
+    const heroImg = document.querySelector('.hero-img');
+    if (heroImg) heroImg.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+  });
+</script>
+</body>
+</html>
